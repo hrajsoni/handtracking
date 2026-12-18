@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-<title>For Khushi — You Are My Universe ❤️</title>
+<title>For Sonam — You Are My Universe ❤️</title>
 
 <!-- Fonts & Libraries -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -25,6 +25,8 @@
   --glass-bg: rgba(18, 7, 18, 0.65);
   --glass-border: rgba(255, 77, 121, 0.25);
   --active-color: #ff4d79;
+  --safe-top: max(14px, env(safe-area-inset-top));
+  --safe-bottom: max(16px, env(safe-area-inset-bottom));
 }
 
 * {
@@ -37,12 +39,13 @@
 
 html, body {
   width: 100%;
-  height: 100%;
+  height: 100dvh;
   overflow: hidden;
   background: var(--bg-deep);
-  font-family: 'Space Grotesk', -apple-system, sans-serif;
+  font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
   color: #fff;
   touch-action: none;
+  overscroll-behavior: none;
 }
 
 #canvas-container {
@@ -69,10 +72,10 @@ html, body {
    ============================================================ */
 #webcam-wrap {
   position: fixed;
-  top: env(safe-area-inset-top, 16px);
-  right: 16px;
-  width: 110px;
-  height: 82px;
+  top: var(--safe-top);
+  right: max(14px, env(safe-area-inset-right));
+  width: 108px;
+  height: 80px;
   z-index: 100;
   border-radius: 14px;
   overflow: hidden;
@@ -98,7 +101,8 @@ html, body {
 }
 
 #webcam-wrap.minimized #webcam-video,
-#webcam-wrap.minimized .cam-badge {
+#webcam-wrap.minimized .cam-badge,
+#webcam-wrap.minimized .cam-pip-toggle {
   display: none !important;
 }
 
@@ -114,6 +118,7 @@ html, body {
   justify-content: center;
   font-size: 16px;
   cursor: pointer;
+  background: rgba(18, 7, 18, 0.85);
 }
 
 #webcam-video {
@@ -147,13 +152,14 @@ html, body {
   position: absolute;
   top: 4px;
   right: 4px;
-  width: 18px;
-  height: 18px;
+  width: 22px;
+  height: 22px;
   border-radius: 50%;
-  background: rgba(0, 0, 0, 0.6);
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(0, 0, 0, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.25);
   color: #fff;
-  font-size: 10px;
+  font-size: 11px;
+  line-height: 1;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -166,8 +172,8 @@ html, body {
    ============================================================ */
 #status-bar {
   position: fixed;
-  top: env(safe-area-inset-top, 16px);
-  left: 16px;
+  top: var(--safe-top);
+  left: max(14px, env(safe-area-inset-left));
   z-index: 100;
   display: flex;
   flex-direction: column;
@@ -184,6 +190,7 @@ html, body {
   padding: 6px 14px;
   border-radius: 100px;
   backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
   width: fit-content;
   box-shadow: 0 4px 20px rgba(255, 77, 121, 0.12);
 }
@@ -214,8 +221,9 @@ html, body {
   padding: 4px 10px;
   border-radius: 100px;
   backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   font-size: 9px;
-  color: rgba(255, 255, 255, 0.7);
+  color: rgba(255, 255, 255, 0.78);
   width: fit-content;
 }
 
@@ -237,29 +245,38 @@ html, body {
    ============================================================ */
 #romantic-quote-box {
   position: fixed;
-  top: calc(50% + min(22vw, 160px));
+  bottom: calc(var(--safe-bottom) + 114px);
   left: 50%;
   transform: translateX(-50%);
   z-index: 10;
   text-align: center;
   pointer-events: none;
   width: 90%;
-  max-width: 480px;
+  max-width: 500px;
 }
 
 #romantic-quote {
   font-family: 'Caveat', cursive;
-  font-size: clamp(22px, 5.5vw, 32px);
+  font-size: clamp(20px, 5.2vw, 32px);
   color: #ffe4e6;
   text-shadow: 0 0 16px rgba(255, 77, 121, 0.6);
   opacity: 0.95;
-  transition: opacity 0.5s ease, transform 0.5s ease;
-  line-height: 1.3;
+  transition: opacity 0.35s ease, transform 0.35s ease;
+  line-height: 1.25;
+}
+
+@media (max-height: 520px) {
+  #romantic-quote-box {
+    bottom: calc(var(--safe-bottom) + 96px);
+  }
+  #romantic-quote {
+    font-size: 18px;
+  }
 }
 
 #current-letter-ghost {
   position: fixed;
-  top: 48%;
+  top: 46%;
   left: 50%;
   transform: translate(-50%, -50%);
   font-size: min(44vw, 320px);
@@ -284,6 +301,19 @@ html, body {
   transform: translate(-50%, -50%);
   display: none;
   box-shadow: 0 0 24px rgba(255, 77, 121, 0.45);
+  transition: border-color 0.2s, width 0.15s, height 0.15s;
+}
+
+#hand-pointer.pinching {
+  width: 36px;
+  height: 36px;
+  border-color: #fda4af;
+}
+
+#hand-pointer.fist {
+  width: 40px;
+  height: 40px;
+  border-color: #fbbf24;
 }
 
 #hand-pointer::after {
@@ -297,15 +327,16 @@ html, body {
 /* Love Flash Notice */
 #gesture-flash {
   position: fixed;
-  top: 40%;
+  top: 38%;
   left: 50%;
   transform: translate(-50%, -50%) scale(0.9);
-  padding: 8px 22px;
+  padding: 8px 20px;
   border-radius: 40px;
   background: rgba(25, 6, 20, 0.85);
   border: 1px solid var(--primary);
   backdrop-filter: blur(16px);
-  font-size: 13px;
+  -webkit-backdrop-filter: blur(16px);
+  font-size: clamp(11px, 3vw, 13px);
   font-weight: 700;
   letter-spacing: 2px;
   color: #fff;
@@ -314,6 +345,7 @@ html, body {
   z-index: 120;
   pointer-events: none;
   opacity: 0;
+  white-space: nowrap;
   transition: all 0.26s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -323,19 +355,19 @@ html, body {
 }
 
 /* ============================================================
-   BOTTOM NAVIGATION BAR: KHUSHI CHIPS + HEART FINALE
+   BOTTOM NAVIGATION BAR: SONAM CHIPS + HEART FINALE
    ============================================================ */
 #nav-container {
   position: fixed;
-  bottom: env(safe-area-inset-bottom, 18px);
+  bottom: var(--safe-bottom);
   left: 50%;
   transform: translateX(-50%);
   z-index: 100;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 10px;
-  width: calc(100% - 28px);
+  gap: 8px;
+  width: calc(100% - 24px);
   max-width: 480px;
 }
 
@@ -346,28 +378,30 @@ html, body {
   gap: 6px;
   background: var(--glass-bg);
   border: 1px solid var(--glass-border);
-  padding: 7px 10px;
+  padding: 6px 8px;
   border-radius: 100px;
   backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
   box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6);
   width: 100%;
 }
 
 .letter-btn {
   flex: 1;
+  min-width: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  height: 48px;
+  height: 44px;
   border-radius: 100px;
   border: 1px solid transparent;
   background: rgba(255, 255, 255, 0.03);
-  color: rgba(255, 255, 255, 0.45);
+  color: rgba(255, 255, 255, 0.48);
   font-weight: 800;
-  font-size: 16px;
+  font-size: 15px;
   cursor: pointer;
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .letter-btn.active {
@@ -375,18 +409,18 @@ html, body {
   background: rgba(255, 77, 121, 0.22);
   border-color: currentColor;
   box-shadow: 0 0 18px currentColor;
-  transform: scale(1.06);
+  transform: scale(1.05);
 }
 
 .letter-btn.heart-btn {
-  font-size: 18px;
+  font-size: 17px;
 }
 
 .actions-dock {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  gap: 6px;
   width: 100%;
   padding: 0 2px;
 }
@@ -394,17 +428,21 @@ html, body {
 .quick-btn {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  padding: 7px 14px;
+  justify-content: center;
+  gap: 4px;
+  padding: 8px 12px;
+  min-height: 36px;
   border-radius: 100px;
-  background: rgba(28, 8, 24, 0.75);
+  background: rgba(28, 8, 24, 0.78);
   border: 1px solid var(--glass-border);
   color: #ffe4e6;
   font-size: 11px;
   font-weight: 600;
   cursor: pointer;
   backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   transition: all 0.2s;
+  white-space: nowrap;
 }
 
 .quick-btn:hover, .quick-btn:active {
@@ -422,9 +460,10 @@ html, body {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 24px;
+  padding: 20px;
   background: rgba(5, 2, 8, 0.82);
   backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.4s ease;
@@ -436,13 +475,16 @@ html, body {
 }
 
 .letter-card {
-  background: radial-gradient(circle at top, rgba(45, 12, 35, 0.85), rgba(18, 5, 18, 0.95));
+  background: radial-gradient(circle at top, rgba(45, 12, 35, 0.9), rgba(18, 5, 18, 0.97));
   border: 1px solid rgba(255, 150, 180, 0.3);
   box-shadow: 0 20px 60px rgba(255, 77, 121, 0.25);
   border-radius: 20px;
-  padding: 30px 24px;
+  padding: 26px 22px;
   max-width: 420px;
   width: 100%;
+  max-height: 84dvh;
+  overflow-y: auto;
+  touch-action: pan-y;
   text-align: center;
   transform: translateY(20px) scale(0.95);
   transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
@@ -462,10 +504,10 @@ html, body {
 
 .letter-body {
   font-family: 'Caveat', cursive;
-  font-size: 22px;
-  line-height: 1.5;
+  font-size: clamp(20px, 5vw, 23px);
+  line-height: 1.48;
   color: #fce7f3;
-  margin-bottom: 24px;
+  margin-bottom: 22px;
   text-align: left;
 }
 
@@ -473,7 +515,7 @@ html, body {
   background: linear-gradient(135deg, #ff4d79, #e11d48);
   border: none;
   color: #fff;
-  padding: 10px 28px;
+  padding: 11px 28px;
   border-radius: 50px;
   font-weight: 700;
   font-size: 13px;
@@ -553,32 +595,32 @@ html, body {
 
 <!-- Webcam PIP -->
 <div id="webcam-wrap">
-  <video id="webcam-video" autoplay muted playsinline></video>
+  <video id="webcam-video" autoplay muted playsinline webkit-playsinline></video>
   <div class="cam-badge">
     <div class="s-dot active" style="width:4px;height:4px;"></div>
     <span>LIVE</span>
   </div>
-  <div class="cam-pip-toggle" id="btn-cam-pip">_</div>
-  <div class="cam-mini-icon" id="cam-mini-icon">📹</div>
+  <div class="cam-pip-toggle" id="btn-cam-pip" aria-label="Minimize camera">_</div>
+  <div class="cam-mini-icon" id="cam-mini-icon" aria-label="Restore camera">📹</div>
 </div>
 
 <!-- Header -->
 <div id="status-bar">
   <div class="brand-badge">
-    <div class="brand-title">KHUSHI</div>
+    <div class="brand-title">SONAM</div>
     <div class="brand-tag">MY UNIVERSE ✨</div>
   </div>
   <div class="status-pill">
-    <div class="s-dot active"></div>
+    <div class="s-dot active" id="dot-tracking"></div>
     <span id="txt-tracking">AWAITING HAND / TOUCH</span>
   </div>
 </div>
 
-<div id="current-letter-ghost">K</div>
+<div id="current-letter-ghost">S</div>
 
 <!-- Romantic Subtitle Whisper Box -->
 <div id="romantic-quote-box">
-  <div id="romantic-quote">Kindest soul in my entire universe</div>
+  <div id="romantic-quote">“Smile that lights up my darkest days”</div>
 </div>
 
 <!-- Hand Pointer -->
@@ -586,16 +628,15 @@ html, body {
 
 <div id="gesture-flash">PINCH ZOOM</div>
 
-<!-- Bottom Navigation: K - H - U - S - H - I - ❤️ -->
+<!-- Bottom Navigation: S - O - N - A - M - ❤️ -->
 <div id="nav-container">
   <div class="letters-dock">
-    <button class="letter-btn active" data-index="0" id="btn-letter-0">K</button>
-    <button class="letter-btn" data-index="1" id="btn-letter-1">H</button>
-    <button class="letter-btn" data-index="2" id="btn-letter-2">U</button>
-    <button class="letter-btn" data-index="3" id="btn-letter-3">S</button>
-    <button class="letter-btn" data-index="4" id="btn-letter-4">H</button>
-    <button class="letter-btn" data-index="5" id="btn-letter-5">I</button>
-    <button class="letter-btn heart-btn" data-index="6" id="btn-letter-6">❤️</button>
+    <button class="letter-btn active" data-index="0" id="btn-letter-0">S</button>
+    <button class="letter-btn" data-index="1" id="btn-letter-1">O</button>
+    <button class="letter-btn" data-index="2" id="btn-letter-2">N</button>
+    <button class="letter-btn" data-index="3" id="btn-letter-3">A</button>
+    <button class="letter-btn" data-index="4" id="btn-letter-4">M</button>
+    <button class="letter-btn heart-btn" data-index="5" id="btn-letter-5">❤️</button>
   </div>
 
   <div class="actions-dock">
@@ -609,7 +650,7 @@ html, body {
 <!-- Secret Love Note Modal -->
 <div id="love-letter-modal">
   <div class="letter-card">
-    <div class="letter-heading">DEAREST KHUSHI</div>
+    <div class="letter-heading">DEAREST SONAM</div>
     <div class="letter-body">
       In a universe of infinite particles and countless stars, all of mine will always gravitate toward you. <br><br>
       Thank you for your smile, your gentle warmth, and the happiness you bring into my life every single day. <br><br>
@@ -621,7 +662,7 @@ html, body {
 
 <!-- Loading Splash -->
 <div id="loading-screen">
-  <div class="loader-brand">KHUSHI</div>
+  <div class="loader-brand">SONAM</div>
   <div class="loader-subtitle">Gathering stardust for you...</div>
   <div class="loader-progress-wrap">
     <div class="loader-progress-bar" id="loader-bar"></div>
@@ -630,46 +671,58 @@ html, body {
 </div>
 
 <script>
+'use strict';
+
 // ============================================================
-// KHUSHI — ROMANTIC QUANTUM HEART ENGINE
+// SONAM — PRECISION ROMANTIC QUANTUM HEART ENGINE
 // ============================================================
-const threeCanvas = document.getElementById('three-canvas');
-const fxCanvas = document.getElementById('fx-canvas');
-const fxCtx = fxCanvas.getContext('2d');
+const threeCanvas     = document.getElementById('three-canvas');
+const fxCanvas        = document.getElementById('fx-canvas');
+const fxCtx           = fxCanvas.getContext('2d');
 
-const loadingScreen = document.getElementById('loading-screen');
-const loaderBar = document.getElementById('loader-bar');
-const loaderStatus = document.getElementById('loader-status');
+const loadingScreen   = document.getElementById('loading-screen');
+const loaderBar       = document.getElementById('loader-bar');
+const loaderStatus    = document.getElementById('loader-status');
 
-const videoEl = document.getElementById('webcam-video');
-const webcamWrap = document.getElementById('webcam-wrap');
-const btnCamPip = document.getElementById('btn-cam-pip');
-const camMiniIcon = document.getElementById('cam-mini-icon');
+const videoEl         = document.getElementById('webcam-video');
+const webcamWrap      = document.getElementById('webcam-wrap');
+const btnCamPip       = document.getElementById('btn-cam-pip');
+const camMiniIcon     = document.getElementById('cam-mini-icon');
 
-const ghostLetter = document.getElementById('current-letter-ghost');
-const romanticQuote = document.getElementById('romantic-quote');
-const handPointer = document.getElementById('hand-pointer');
-const gestureFlash = document.getElementById('gesture-flash');
-const txtTracking = document.getElementById('txt-tracking');
+const ghostLetter     = document.getElementById('current-letter-ghost');
+const romanticQuote   = document.getElementById('romantic-quote');
+const handPointer     = document.getElementById('hand-pointer');
+const gestureFlash    = document.getElementById('gesture-flash');
+const txtTracking     = document.getElementById('txt-tracking');
+const dotTracking     = document.getElementById('dot-tracking');
 
-const btnPrev = document.getElementById('btn-prev-letter');
-const btnNext = document.getElementById('btn-next-letter');
-const btnExplode = document.getElementById('btn-explode');
-const btnOpenLetter = document.getElementById('btn-open-letter');
-const btnCloseLetter = document.getElementById('btn-close-letter');
+const btnPrev         = document.getElementById('btn-prev-letter');
+const btnNext         = document.getElementById('btn-next-letter');
+const btnExplode      = document.getElementById('btn-explode');
+const btnOpenLetter   = document.getElementById('btn-open-letter');
+const btnCloseLetter  = document.getElementById('btn-close-letter');
 const loveLetterModal = document.getElementById('love-letter-modal');
 
-// Resize 2D overlay
+// Resize 2D overlay (DPR-capped for sharp mobile emoji trails)
+let fxDpr = Math.min(window.devicePixelRatio || 1, 2);
 function resizeFx() {
-  fxCanvas.width = window.innerWidth;
-  fxCanvas.height = window.innerHeight;
+  fxDpr = Math.min(window.devicePixelRatio || 1, 2);
+  fxCanvas.width  = Math.floor(window.innerWidth  * fxDpr);
+  fxCanvas.height = Math.floor(window.innerHeight * fxDpr);
+  fxCanvas.style.width  = window.innerWidth  + 'px';
+  fxCanvas.style.height = window.innerHeight + 'px';
+  fxCtx.setTransform(fxDpr, 0, 0, fxDpr, 0, 0);
 }
 resizeFx();
 window.addEventListener('resize', resizeFx);
 
-// Toggle PIP
+// Toggle PIP (and tap mini icon to retry camera if it was denied)
 let camMinimized = false;
+let camStreamActive = false;
 function toggleCamPip() {
+  if (!camStreamActive && camMinimized) {
+    initMediaPipe();
+  }
   camMinimized = !camMinimized;
   webcamWrap.classList.toggle('minimized', camMinimized);
 }
@@ -686,11 +739,16 @@ btnCloseLetter.addEventListener('click', () => {
   loveLetterModal.classList.remove('open');
   showGestureFlash('FOREVER & ALWAYS ❤️');
 });
+loveLetterModal.addEventListener('click', e => {
+  if (e.target === loveLetterModal) loveLetterModal.classList.remove('open');
+});
 
+let flashTimer = null;
 function showGestureFlash(text) {
   gestureFlash.textContent = text;
   gestureFlash.classList.add('show');
-  setTimeout(() => gestureFlash.classList.remove('show'), 1200);
+  clearTimeout(flashTimer);
+  flashTimer = setTimeout(() => gestureFlash.classList.remove('show'), 1200);
 }
 
 // Romantic Web Audio Synthesizer
@@ -698,131 +756,174 @@ const AudioEngine = {
   ctx: null,
   init() {
     try {
-      const AudioContext = window.AudioContext || window.webkitAudioContext;
-      if (AudioContext) this.ctx = new AudioContext();
-    } catch(e) {}
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (AC && !this.ctx) this.ctx = new AC();
+      if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume();
+    } catch (e) {}
   },
   chime(freq = 523.25) {
     if (!this.ctx) return;
     try {
       if (this.ctx.state === 'suspended') this.ctx.resume();
-      const osc = this.ctx.createOscillator();
+      const osc  = this.ctx.createOscillator();
       const gain = this.ctx.createGain();
       osc.type = 'sine';
       osc.frequency.setValueAtTime(freq, this.ctx.currentTime);
       gain.gain.setValueAtTime(0.08, this.ctx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.0001, this.ctx.currentTime + 0.4);
+      gain.gain.exponentialRampToValueAtTime(0.0001, this.ctx.currentTime + 0.42);
       osc.connect(gain);
       gain.connect(this.ctx.destination);
       osc.start();
-      osc.stop(this.ctx.currentTime + 0.4);
-    } catch(e) {}
+      osc.stop(this.ctx.currentTime + 0.42);
+    } catch (e) {}
   },
   heartbeat() {
     if (!this.ctx) return;
     try {
       if (this.ctx.state === 'suspended') this.ctx.resume();
       const now = this.ctx.currentTime;
-      // Lub
-      const o1 = this.ctx.createOscillator();
-      const g1 = this.ctx.createGain();
+      const o1 = this.ctx.createOscillator(), g1 = this.ctx.createGain();
       o1.type = 'triangle';
       o1.frequency.setValueAtTime(80, now);
-      g1.gain.setValueAtTime(0.25, now);
+      g1.gain.setValueAtTime(0.24, now);
       g1.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
       o1.connect(g1); g1.connect(this.ctx.destination);
       o1.start(now); o1.stop(now + 0.12);
 
-      // Dub
-      const o2 = this.ctx.createOscillator();
-      const g2 = this.ctx.createGain();
+      const o2 = this.ctx.createOscillator(), g2 = this.ctx.createGain();
       o2.type = 'triangle';
       o2.frequency.setValueAtTime(70, now + 0.16);
-      g2.gain.setValueAtTime(0.2, now + 0.16);
-      g2.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
+      g2.gain.setValueAtTime(0.19, now + 0.16);
+      g2.gain.exponentialRampToValueAtTime(0.001, now + 0.30);
       o2.connect(g2); g2.connect(this.ctx.destination);
-      o2.start(now + 0.16); o2.stop(now + 0.3);
-    } catch(e) {}
+      o2.start(now + 0.16); o2.stop(now + 0.30);
+    } catch (e) {}
   }
 };
 window.addEventListener('pointerdown', () => AudioEngine.init(), { once: true });
 
 // ============================================================
-// ITEMS: K, H, U, S, H, I, and ❤️
+// ITEMS: S, O, N, A, M, and ❤️
 // ============================================================
-const ITEMS = ['K', 'H', 'U', 'S', 'H', 'I', '❤️'];
+const ITEMS = ['S', 'O', 'N', 'A', 'M', '❤️'];
 
 const ITEM_QUOTES = [
-  "“Kindest soul in my entire universe”",
-  "“Heart that beats only for you”",
-  "“Unconditionally, endlessly yours”",
-  "“Smile that lights up my darkest days”",
-  "“Home is wherever you are”",
-  "“Infinite love, today and always”",
-  "“Forever & Always, My Khushi ❤️”"
+  '“Smile that lights up my darkest days”',
+  '“Only you hold the rhythm of my heart”',
+  '“Never a moment feels dull with you”',
+  '“Always my favorite chapter in life”',
+  '“My universe begins and ends with you”',
+  '“Forever & Always, My Sonam ❤️”'
 ];
 
 const ITEM_PALETTES = [
-  { hex: '#ff4d79', colors: [[1.0, 0.3, 0.48], [1.0, 0.5, 0.65], [1.0, 0.2, 0.35]] }, // K
-  { hex: '#c084fc', colors: [[0.75, 0.4, 0.98], [0.85, 0.6, 1.0], [0.6, 0.2, 0.85]] },  // H
-  { hex: '#fb7185', colors: [[0.98, 0.44, 0.52], [1.0, 0.65, 0.7], [0.95, 0.3, 0.4]] },  // U
-  { hex: '#fbbf24', colors: [[0.98, 0.75, 0.15], [1.0, 0.85, 0.4], [0.95, 0.6, 0.1]] },  // S
-  { hex: '#f43f5e', colors: [[0.95, 0.25, 0.37], [1.0, 0.5, 0.6], [0.85, 0.15, 0.25]] }, // H
-  { hex: '#38bdf8', colors: [[0.22, 0.74, 0.97], [0.5, 0.85, 1.0], [0.1, 0.6, 0.85]] },  // I
-  { hex: '#ff2a5f', colors: [[1.0, 0.16, 0.37], [1.0, 0.4, 0.55], [0.9, 0.05, 0.2]] }   // ❤️
+  { hex: '#ff4d79', colors: [[1.0, 0.3, 0.48],  [1.0, 0.52, 0.66], [1.0, 0.2, 0.35]] }, // S
+  { hex: '#c084fc', colors: [[0.75, 0.45, 0.98],[0.88, 0.65, 1.0], [0.6, 0.25, 0.88]] }, // O
+  { hex: '#fbbf24', colors: [[0.98, 0.75, 0.15],[1.0, 0.86, 0.45], [0.95, 0.58, 0.1]] }, // N
+  { hex: '#38bdf8', colors: [[0.22, 0.74, 0.97],[0.55, 0.86, 1.0], [0.1, 0.6, 0.88]] },  // A
+  { hex: '#fb7185', colors: [[0.98, 0.44, 0.52],[1.0, 0.66, 0.72], [0.94, 0.28, 0.42]] },// M
+  { hex: '#ff2a5f', colors: [[1.0, 0.16, 0.37], [1.0, 0.42, 0.56], [0.9, 0.06, 0.22]] }  // ❤️
 ];
 
-// Vector Strokes for K, H, U, S, I
+// ============================================================
+// PRECISION STROKE GEOMETRY (CUBIC BÉZIER + EXACT INTERSECTIONS)
+// ============================================================
+function tessellateBezier(segments, stepsPerSeg = 48) {
+  const out = [];
+  segments.forEach((seg, si) => {
+    const [p0, c1, c2, p1] = seg;
+    const startIdx = si === 0 ? 0 : 1;
+    for (let k = startIdx; k <= stepsPerSeg; k++) {
+      const t = k / stepsPerSeg;
+      const u = 1 - t;
+      const uu = u * u, tt = t * t;
+      out.push([
+        uu * u * p0[0] + 3 * uu * t * c1[0] + 3 * u * tt * c2[0] + tt * t * p1[0],
+        uu * u * p0[1] + 3 * uu * t * c1[1] + 3 * u * tt * c2[1] + tt * t * p1[1]
+      ]);
+    }
+  });
+  return out;
+}
+
+const KAPPA = 0.5522847498;
+
 const LETTER_STROKES = {
-  K: [
-    [[-0.55, 1.25], [-0.55, -1.25]],
-    [[-0.5, 0.0], [0.55, 1.25]],
-    [[-0.15, 0.4], [0.6, -1.25]]
-  ],
-  H: [
-    [[-0.55, 1.25], [-0.55, -1.25]],
-    [[0.55, 1.25], [0.55, -1.25]],
-    [[-0.55, 0.0], [0.55, 0.0]]
-  ],
-  U: [
-    [[-0.55, 1.25], [-0.55, -0.4], [-0.48, -0.85], [-0.28, -1.18], [0.0, -1.25], [0.28, -1.18], [0.48, -0.85], [0.55, -0.4], [0.55, 1.25]]
-  ],
+  // Smooth C1-continuous dual-bowl S
   S: [
-    [[0.5, 0.95], [0.38, 1.22], [0.0, 1.25], [-0.38, 1.15], [-0.5, 0.78], [-0.38, 0.42], [-0.05, 0.12], [0.25, -0.15], [0.5, -0.48], [0.52, -0.85], [0.35, -1.18], [0.0, -1.25], [-0.4, -1.18], [-0.52, -0.85]]
+    tessellateBezier([
+      [[0.52, 0.84],   [0.44, 1.18],  [0.20, 1.24],  [0.0, 1.24]],
+      [[0.0, 1.24],    [-0.36, 1.24], [-0.56, 1.02], [-0.56, 0.68]],
+      [[-0.56, 0.68],  [-0.56, 0.30], [-0.25, 0.12], [0.0, 0.0]],
+      [[0.0, 0.0],     [0.25, -0.12], [0.58, -0.30], [0.58, -0.68]],
+      [[0.58, -0.68],  [0.58, -1.02], [0.36, -1.24], [0.0, -1.24]],
+      [[0.0, -1.24],   [-0.22, -1.24],[-0.46, -1.16],[-0.56, -0.82]]
+    ])
   ],
-  I: [
-    [[-0.45, 1.25], [0.45, 1.25]],
-    [[0.0, 1.25], [0.0, -1.25]],
-    [[-0.45, -1.25], [0.45, -1.25]]
+
+  // Exact closed oval O
+  O: [
+    tessellateBezier([
+      [[0.0, 1.24],    [0.62 * KAPPA, 1.24],   [0.62, 1.24 * KAPPA],   [0.62, 0.0]],
+      [[0.62, 0.0],    [0.62, -1.24 * KAPPA],  [0.62 * KAPPA, -1.24],  [0.0, -1.24]],
+      [[0.0, -1.24],   [-0.62 * KAPPA, -1.24], [-0.62, -1.24 * KAPPA], [-0.62, 0.0]],
+      [[-0.62, 0.0],   [-0.62, 1.24 * KAPPA],  [-0.62 * KAPPA, 1.24],  [0.0, 1.24]]
+    ])
+  ],
+
+  // Crisp N
+  N: [
+    [[-0.58, -1.24], [-0.58, 1.24]],
+    [[-0.58, 1.24],  [0.58, -1.24]],
+    [[0.58, -1.24],  [0.58, 1.24]]
+  ],
+
+  // Mathematically exact A (crossbar meets slanted legs seamlessly at y = -0.22)
+  A: [
+    [[-0.64, -1.24], [0.0, 1.24]],
+    [[0.0, 1.24],    [0.64, -1.24]],
+    [[-0.376, -0.22],[0.376, -0.22]]
+  ],
+
+  // Crisp symmetric M
+  M: [
+    [[-0.70, -1.24], [-0.70, 1.24]],
+    [[-0.70, 1.24],  [0.0, -0.18]],
+    [[0.0, -0.18],   [0.70, 1.24]],
+    [[0.70, 1.24],   [0.70, -1.24]]
   ]
 };
 
-function sampleStroke(pts, n) {
-  const result = [];
-  let totalLen = 0;
-  const segs = [];
-
+function polylineLength(pts) {
+  let l = 0;
   for (let i = 0; i < pts.length - 1; i++) {
-    const dx = pts[i + 1][0] - pts[i][0];
-    const dy = pts[i + 1][1] - pts[i][1];
-    const len = Math.hypot(dx, dy);
+    l += Math.hypot(pts[i + 1][0] - pts[i][0], pts[i + 1][1] - pts[i][1]);
+  }
+  return l;
+}
+
+function sampleStroke(pts, n) {
+  if (n <= 1) return [[pts[0][0], pts[0][1]]];
+  const segs = [];
+  let totalLen = 0;
+  for (let i = 0; i < pts.length - 1; i++) {
+    const len = Math.hypot(pts[i + 1][0] - pts[i][0], pts[i + 1][1] - pts[i][1]);
     segs.push(len);
     totalLen += len;
   }
-
-  if (totalLen <= 0.0001) return [[pts[0][0], pts[0][1]]];
+  if (totalLen <= 1e-6) return [[pts[0][0], pts[0][1]]];
 
   const step = totalLen / (n - 1);
+  const result = [[pts[0][0], pts[0][1]]];
   let segIdx = 0, segWalked = 0;
-  result.push([pts[0][0], pts[0][1]]);
 
   for (let p = 1; p < n - 1; p++) {
     const target = p * step;
     while (segIdx < segs.length - 1 && segWalked + segs[segIdx] < target) {
       segWalked += segs[segIdx++];
     }
-    const curSegLen = segs[segIdx] || 1;
-    const t = (target - segWalked) / curSegLen;
+    const curLen = segs[segIdx] || 1e-9;
+    const t = (target - segWalked) / curLen;
     result.push([
       pts[segIdx][0] + t * (pts[segIdx + 1][0] - pts[segIdx][0]),
       pts[segIdx][1] + t * (pts[segIdx + 1][1] - pts[segIdx][1])
@@ -832,69 +933,95 @@ function sampleStroke(pts, n) {
   return result;
 }
 
-const LETTER_PARTICLES = 6200;
-const DUST_PARTICLES = 1400;
-const TOTAL_PARTICLES = LETTER_PARTICLES + DUST_PARTICLES;
+function allocateCounts(weights, total) {
+  const sum = weights.reduce((a, b) => a + b, 0);
+  const exact = weights.map(w => (w / sum) * total);
+  const counts = exact.map(v => Math.floor(v));
+  let rem = total - counts.reduce((a, b) => a + b, 0);
+  const order = exact
+    .map((v, i) => ({ i, frac: v - counts[i] }))
+    .sort((a, b) => b.frac - a.frac);
+  for (let k = 0; k < rem; k++) counts[order[k].i]++;
+  return counts;
+}
 
-// Generate 3D Targets for Letters and Heart
+const isMobileDevice = window.matchMedia('(pointer: coarse)').matches || window.innerWidth < 768;
+const LETTER_PARTICLES = isMobileDevice ? 5400 : 6800;
+const DUST_PARTICLES   = isMobileDevice ? 1100 : 1400;
+const TOTAL_PARTICLES  = LETTER_PARTICLES + DUST_PARTICLES;
+
+// Generate 3D Targets for Letters and Centered Pillowed Heart
 function buildTargets(index) {
-  const item = ITEMS[index];
+  const item    = ITEMS[index];
   const palette = ITEM_PALETTES[index].colors;
-  const tArr = new Float32Array(TOTAL_PARTICLES * 3);
-  const cArr = new Float32Array(TOTAL_PARTICLES * 3);
+  const tArr    = new Float32Array(TOTAL_PARTICLES * 3);
+  const cArr    = new Float32Array(TOTAL_PARTICLES * 3);
+  const sArr    = new Float32Array(TOTAL_PARTICLES);
 
   if (item === '❤️') {
-    // Mathematical 3D Parametric Heart
+    // 35% sharp luminous contour + 65% volumetric interior, vertically centered
+    const contourCount = Math.floor(LETTER_PARTICLES * 0.35);
     for (let i = 0; i < LETTER_PARTICLES; i++) {
       const t = Math.PI * 2 * Math.random();
-      const r = Math.sqrt(Math.random()); // filled volume
+      const isContour = i < contourCount;
+      const r = isContour ? (0.94 + Math.random() * 0.06) : Math.sqrt(Math.random());
       const x = 16 * Math.pow(Math.sin(t), 3) * r * 0.19;
-      const y = (13 * Math.cos(t) - 5 * Math.cos(2*t) - 2 * Math.cos(3*t) - Math.cos(4*t)) * r * 0.19;
-      const z = (Math.random() - 0.5) * 0.45;
+      const y = (13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t) + 2.5) * r * 0.19;
+      const pillowZ = Math.sqrt(Math.max(0, 1 - r * r)) * 0.65;
+      const z = (Math.random() - 0.5) * (0.25 + pillowZ);
 
       tArr[i * 3]     = x;
       tArr[i * 3 + 1] = y;
       tArr[i * 3 + 2] = z;
 
       const col = palette[i % palette.length];
-      cArr[i * 3]     = col[0];
-      cArr[i * 3 + 1] = col[1];
-      cArr[i * 3 + 2] = col[2];
+      const bright = isContour ? 1.0 : (0.7 + 0.3 * r);
+      cArr[i * 3]     = col[0] * bright;
+      cArr[i * 3 + 1] = col[1] * bright;
+      cArr[i * 3 + 2] = col[2] * bright;
+      sArr[i] = isContour ? (1.1 + Math.random() * 0.5) : (0.75 + Math.random() * 0.55);
     }
   } else {
-    // Slender Letter Strokes
-    const strokes = LETTER_STROKES[item];
-    const strokeLens = strokes.map(s => {
-      let l = 0;
-      for (let i = 0; i < s.length - 1; i++) l += Math.hypot(s[i + 1][0] - s[i][0], s[i + 1][1] - s[i][1]);
-      return l;
-    });
-    const totalLen = strokeLens.reduce((a, b) => a + b, 0);
-    const sampled = [];
+    const strokes    = LETTER_STROKES[item];
+    const strokeLens = strokes.map(polylineLength);
+    const counts     = allocateCounts(strokeLens, LETTER_PARTICLES);
+    const sampled    = [];
+
     strokes.forEach((stroke, si) => {
-      const count = Math.max(16, Math.round(LETTER_PARTICLES * (strokeLens[si] / totalLen)));
-      sampleStroke(stroke, count).forEach(p => sampled.push(p));
+      sampleStroke(stroke, counts[si]).forEach(p => sampled.push(p));
     });
 
-    const scale = 3.35;
+    // Shuffle so morphing between letters flows smoothly across all strokes
+    for (let i = sampled.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      const tmp = sampled[i];
+      sampled[i] = sampled[j];
+      sampled[j] = tmp;
+    }
+
+    const scale = 3.25;
     for (let i = 0; i < LETTER_PARTICLES; i++) {
-      const p = sampled[i % sampled.length];
-      tArr[i * 3]     = (p[0] + (Math.random() - 0.5) * 0.045) * scale;
-      tArr[i * 3 + 1] = (p[1] + (Math.random() - 0.5) * 0.045) * scale;
-      tArr[i * 3 + 2] = (Math.random() - 0.5) * 0.12;
+      const p = sampled[i];
+      const ang = Math.random() * Math.PI * 2;
+      const rad = Math.random() * 0.032;
+      tArr[i * 3]     = (p[0] + Math.cos(ang) * rad) * scale;
+      tArr[i * 3 + 1] = (p[1] + Math.sin(ang) * rad) * scale;
+      tArr[i * 3 + 2] = (Math.random() - 0.5) * 0.22;
 
       const col = palette[i % palette.length];
-      cArr[i * 3]     = col[0];
-      cArr[i * 3 + 1] = col[1];
-      cArr[i * 3 + 2] = col[2];
+      const b = 0.72 + Math.random() * 0.28;
+      cArr[i * 3]     = col[0] * b;
+      cArr[i * 3 + 1] = col[1] * b;
+      cArr[i * 3 + 2] = col[2] * b;
+      sArr[i] = 0.85 + Math.random() * 0.55;
     }
   }
 
-  // Floating ambient stardust
+  // Ambient stardust halo
   for (let i = LETTER_PARTICLES; i < TOTAL_PARTICLES; i++) {
-    const rad = 6.0 + Math.random() * 8.0;
+    const rad   = 6.0 + Math.random() * 8.0;
     const theta = Math.random() * Math.PI * 2;
-    const phi = (Math.random() - 0.5) * Math.PI;
+    const phi   = (Math.random() - 0.5) * Math.PI;
 
     tArr[i * 3]     = rad * Math.cos(theta) * Math.cos(phi);
     tArr[i * 3 + 1] = rad * Math.sin(phi);
@@ -904,92 +1031,133 @@ function buildTargets(index) {
     cArr[i * 3]     = c[0] * 0.35;
     cArr[i * 3 + 1] = c[1] * 0.35;
     cArr[i * 3 + 2] = c[2] * 0.35;
+    sArr[i] = 0.55 + Math.random() * 0.65;
   }
 
-  return { tArr, cArr };
+  return { tArr, cArr, sArr };
 }
 
 const PRECOMPUTED_TARGETS = ITEMS.map((_, i) => buildTargets(i));
 
 // ============================================================
-// THREE.JS SETUP
+// THREE.JS SETUP + DPR-AWARE SHADER MATERIAL
 // ============================================================
+const pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
 const renderer = new THREE.WebGLRenderer({
   canvas: threeCanvas,
-  antialias: true
+  antialias: true,
+  powerPreference: 'high-performance'
 });
-renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+renderer.setPixelRatio(pixelRatio);
 renderer.setSize(window.innerWidth, window.innerHeight);
 renderer.setClearColor(0x050208, 1);
 
 const scene = new THREE.Scene();
 scene.fog = new THREE.FogExp2(0x050208, 0.035);
 
-const camera = new THREE.PerspectiveCamera(65, window.innerWidth / window.innerHeight, 0.1, 1000);
+const CAM_FOV = 65;
+const camera = new THREE.PerspectiveCamera(CAM_FOV, window.innerWidth / window.innerHeight, 0.1, 1000);
 
 function getBaseCamZ() {
-  return (window.innerHeight > window.innerWidth) ? 13.5 : 10.0;
+  const aspect = window.innerWidth / Math.max(1, window.innerHeight);
+  if (aspect < 0.85) {
+    const tanHalfFov = Math.tan(THREE.MathUtils.degToRad(CAM_FOV * 0.5));
+    return Math.min(18.0, Math.max(11.5, 4.15 / (tanHalfFov * aspect)));
+  }
+  return 10.0;
 }
 let targetCameraZ = getBaseCamZ();
 camera.position.z = targetCameraZ;
 
-window.addEventListener('resize', () => {
-  camera.aspect = window.innerWidth / window.innerHeight;
-  camera.updateProjectionMatrix();
-  renderer.setSize(window.innerWidth, window.innerHeight);
-  targetCameraZ = getBaseCamZ();
-});
-
-// Stardust Particle Texture
 function createStardustTexture() {
   const canvas = document.createElement('canvas');
   canvas.width = canvas.height = 64;
   const ctx = canvas.getContext('2d');
   const grad = ctx.createRadialGradient(32, 32, 0, 32, 32, 32);
-  grad.addColorStop(0, 'rgba(255, 255, 255, 1.0)');
-  grad.addColorStop(0.2, 'rgba(255, 200, 220, 0.85)');
-  grad.addColorStop(0.5, 'rgba(255, 77, 121, 0.3)');
-  grad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+  grad.addColorStop(0.0, 'rgba(255, 255, 255, 1.0)');
+  grad.addColorStop(0.22,'rgba(255, 220, 232, 0.88)');
+  grad.addColorStop(0.52,'rgba(255, 140, 175, 0.28)');
+  grad.addColorStop(1.0, 'rgba(0, 0, 0, 0.0)');
   ctx.fillStyle = grad;
   ctx.fillRect(0, 0, 64, 64);
   return new THREE.CanvasTexture(canvas);
 }
 
-const positions = new Float32Array(TOTAL_PARTICLES * 3);
-const velocities = new Float32Array(TOTAL_PARTICLES * 3);
+const positions      = new Float32Array(TOTAL_PARTICLES * 3);
+const velocities     = new Float32Array(TOTAL_PARTICLES * 3);
 const currentTargets = new Float32Array(TOTAL_PARTICLES * 3);
-const colors = new Float32Array(TOTAL_PARTICLES * 3);
-const baseColors = new Float32Array(TOTAL_PARTICLES * 3);
+const colors         = new Float32Array(TOTAL_PARTICLES * 3);
+const baseColors     = new Float32Array(TOTAL_PARTICLES * 3);
+const sizes          = new Float32Array(TOTAL_PARTICLES);
+const baseSizes      = new Float32Array(TOTAL_PARTICLES);
 
 for (let i = 0; i < TOTAL_PARTICLES; i++) {
   positions[i * 3]     = (Math.random() - 0.5) * 26;
   positions[i * 3 + 1] = (Math.random() - 0.5) * 26;
   positions[i * 3 + 2] = (Math.random() - 0.5) * 26;
+  sizes[i] = baseSizes[i] = 1.0;
 }
 
 const geometry = new THREE.BufferGeometry();
 geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
-geometry.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+geometry.setAttribute('color',    new THREE.BufferAttribute(colors, 3));
+geometry.setAttribute('aSize',    new THREE.BufferAttribute(sizes, 1));
 
-const material = new THREE.PointsMaterial({
-  size: 0.05,
-  vertexColors: true,
-  map: createStardustTexture(),
+function computeSizeScale() {
+  return (window.innerHeight * pixelRatio * 0.5) * 0.055;
+}
+
+const material = new THREE.ShaderMaterial({
+  uniforms: {
+    uTex:       { value: createStardustTexture() },
+    uSizeScale: { value: computeSizeScale() }
+  },
+  vertexShader: `
+    attribute float aSize;
+    attribute vec3 color;
+    uniform float uSizeScale;
+    varying vec3 vColor;
+    varying float vAlpha;
+    void main() {
+      vColor = color;
+      vec4 mvPosition = modelViewMatrix * vec4(position, 1.0);
+      float depth = max(0.5, -mvPosition.z);
+      gl_PointSize = clamp(aSize * (uSizeScale / depth), 1.5, 48.0);
+      gl_Position  = projectionMatrix * mvPosition;
+      vAlpha = clamp(1.0 - depth / 75.0, 0.0, 1.0);
+    }
+  `,
+  fragmentShader: `
+    uniform sampler2D uTex;
+    varying vec3 vColor;
+    varying float vAlpha;
+    void main() {
+      vec4 tex = texture2D(uTex, gl_PointCoord);
+      gl_FragColor = vec4(vColor * tex.rgb, tex.a * vAlpha);
+    }
+  `,
   transparent: true,
-  depthWrite: false,
-  blending: THREE.AdditiveBlending,
-  sizeAttenuation: true
+  depthWrite:  false,
+  blending:    THREE.AdditiveBlending
 });
 
 const particleSystem = new THREE.Points(geometry, material);
 scene.add(particleSystem);
 
+window.addEventListener('resize', () => {
+  camera.aspect = window.innerWidth / window.innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(window.innerWidth, window.innerHeight);
+  material.uniforms.uSizeScale.value = computeSizeScale();
+  targetCameraZ = getBaseCamZ();
+});
+
 // ============================================================
-// EXACT RAYCAST & INTERACTION
+// EXACT RAYCAST & INTERACTION STATE
 // ============================================================
 let currentIndex = 0;
-let autoTimer = 0;
-const AUTO_MAX = 450;
+let autoElapsedMs = 0;
+const AUTO_INTERVAL_MS = 7500;
 
 const Pointer = {
   active: false,
@@ -999,22 +1167,24 @@ const Pointer = {
   targetScreenX: window.innerWidth * 0.5,
   targetScreenY: window.innerHeight * 0.5,
   pos3D: new THREE.Vector3(0, 0, 0),
-  repelStrength: 0.7,
-  lastX: null,
-  lastY: null,
+  lastSX: null,
   swipeVelX: 0,
-  swipeCooldown: 0,
-  fistCooldown: 0,
-  isFist: false
+  swipeCooldownMs: 0,
+  fistCooldownMs: 0,
+  isFist: false,
+  pinchActive: false,
+  pinchStartRatio: 1,
+  pinchStartCamZ: targetCameraZ
 };
 
 const raycasterPlane = new THREE.Plane(new THREE.Vector3(0, 0, 1), 0);
-const raycaster = new THREE.Raycaster();
-const screenMouse = new THREE.Vector2();
-const hitPoint = new THREE.Vector3();
+const raycaster      = new THREE.Raycaster();
+const screenMouse    = new THREE.Vector2();
+const hitPoint       = new THREE.Vector3();
 
 function updateExactRaycast(sx, sy) {
-  screenMouse.x = (sx / window.innerWidth) * 2 - 1;
+  camera.updateMatrixWorld();
+  screenMouse.x =  (sx / window.innerWidth)  * 2 - 1;
   screenMouse.y = -(sy / window.innerHeight) * 2 + 1;
   raycaster.setFromCamera(screenMouse, camera);
   if (raycaster.ray.intersectPlane(raycasterPlane, hitPoint)) {
@@ -1023,17 +1193,24 @@ function updateExactRaycast(sx, sy) {
   }
 }
 
-// Letter / Heart Switching
+// ============================================================
+// LETTER / HEART SWITCHING
+// ============================================================
+let quoteTimer = null;
+
 function setIndex(idx, reason = '') {
-  currentIndex = (idx % ITEMS.length + ITEMS.length) % ITEMS.length;
-  const item = ITEMS[currentIndex];
+  currentIndex = ((idx % ITEMS.length) + ITEMS.length) % ITEMS.length;
+  const item       = ITEMS[currentIndex];
   const targetData = PRECOMPUTED_TARGETS[currentIndex];
-  const palette = ITEM_PALETTES[currentIndex];
+  const palette    = ITEM_PALETTES[currentIndex];
 
   currentTargets.set(targetData.tArr);
   baseColors.set(targetData.cArr);
   colors.set(targetData.cArr);
+  baseSizes.set(targetData.sArr);
+  sizes.set(targetData.sArr);
   geometry.attributes.color.needsUpdate = true;
+  geometry.attributes.aSize.needsUpdate = true;
 
   document.documentElement.style.setProperty('--primary', palette.hex);
   document.documentElement.style.setProperty('--active-color', palette.hex);
@@ -1041,21 +1218,19 @@ function setIndex(idx, reason = '') {
   ghostLetter.textContent = item;
   ghostLetter.style.color = palette.hex;
 
-  // Romantic Whisper Fade
-  romanticQuote.style.opacity = '0';
+  clearTimeout(quoteTimer);
+  romanticQuote.style.opacity   = '0';
   romanticQuote.style.transform = 'translateY(8px)';
-  setTimeout(() => {
-    romanticQuote.textContent = ITEM_QUOTES[currentIndex];
-    romanticQuote.style.opacity = '1';
+  const nextQuote = ITEM_QUOTES[currentIndex];
+  quoteTimer = setTimeout(() => {
+    romanticQuote.textContent     = nextQuote;
+    romanticQuote.style.opacity   = '1';
     romanticQuote.style.transform = 'translateY(0)';
-  }, 250);
+  }, 220);
 
-  // Buttons update
   for (let i = 0; i < ITEMS.length; i++) {
     const btn = document.getElementById(`btn-letter-${i}`);
-    if (btn) {
-      btn.classList.toggle('active', i === currentIndex);
-    }
+    if (btn) btn.classList.toggle('active', i === currentIndex);
   }
 
   if (item === '❤️') {
@@ -1066,12 +1241,10 @@ function setIndex(idx, reason = '') {
     if (reason) showGestureFlash(`${reason}: ${item}`);
   }
 
-  autoTimer = 0;
+  autoElapsedMs = 0;
 }
 
-btnPrev.addEventListener('click', () => setIndex(currentIndex - 1, 'PREV'));
-btnNext.addEventListener('click', () => setIndex(currentIndex + 1, 'NEXT'));
-btnExplode.addEventListener('click', () => {
+function triggerSparkle() {
   AudioEngine.chime(880);
   showGestureFlash('STARDUST SHOWER ✨');
   for (let i = 0; i < TOTAL_PARTICLES; i++) {
@@ -1079,39 +1252,84 @@ btnExplode.addEventListener('click', () => {
     velocities[i * 3 + 1] += (Math.random() - 0.5) * 0.45;
     velocities[i * 3 + 2] += (Math.random() - 0.5) * 0.45;
   }
-});
+}
+
+btnPrev.addEventListener('click', () => setIndex(currentIndex - 1, 'PREV'));
+btnNext.addEventListener('click', () => setIndex(currentIndex + 1, 'NEXT'));
+btnExplode.addEventListener('click', triggerSparkle);
 
 for (let i = 0; i < ITEMS.length; i++) {
   const btn = document.getElementById(`btn-letter-${i}`);
   if (btn) btn.addEventListener('click', () => setIndex(i, 'SELECT'));
 }
 
-// Romantic Heart Particles for Fingertip Trail
+// Desktop keyboard support
+document.addEventListener('keydown', e => {
+  if (loveLetterModal.classList.contains('open')) {
+    if (e.key === 'Escape') loveLetterModal.classList.remove('open');
+    return;
+  }
+  switch (e.key) {
+    case 'ArrowRight': case 'd': case 'D':
+      setIndex(currentIndex + 1, 'NEXT'); break;
+    case 'ArrowLeft': case 'a': case 'A':
+      setIndex(currentIndex - 1, 'PREV'); break;
+    case ' ':
+      e.preventDefault(); triggerSparkle(); break;
+    case '+': case '=':
+      targetCameraZ = Math.max(5.0, targetCameraZ - 1.2); break;
+    case '-': case '_':
+      targetCameraZ = Math.min(getBaseCamZ() + 4.0, targetCameraZ + 1.2); break;
+    case '1': case '2': case '3': case '4': case '5': case '6':
+      setIndex(parseInt(e.key, 10) - 1, 'SELECT'); break;
+  }
+});
+
+// ============================================================
+// HEART / SPARKLE TRAIL (FRAMERATE-INDEPENDENT)
+// ============================================================
 let heartTrail = [];
-function addHeartParticle(x, y) {
+let lastTrailSpawnMs = 0;
+let fxCleared = true;
+
+function addHeartParticle(x, y, force = false) {
+  const now = performance.now();
+  if (!force && now - lastTrailSpawnMs < 28) return;
+  lastTrailSpawnMs = now;
   heartTrail.push({
     x, y,
-    vx: (Math.random() - 0.5) * 1.5,
-    vy: -1.2 - Math.random() * 2.0,
+    vx: (Math.random() - 0.5) * 1.4,
+    vy: -1.1 - Math.random() * 1.8,
     alpha: 1.0,
-    size: 14 + Math.random() * 12,
+    size: 13 + Math.random() * 10,
     char: Math.random() > 0.4 ? '❤️' : '✨'
   });
-  if (heartTrail.length > 25) heartTrail.shift();
+  if (heartTrail.length > 24) heartTrail.shift();
 }
 
-function renderHeartTrail() {
-  fxCtx.clearRect(0, 0, fxCanvas.width, fxCanvas.height);
+function renderHeartTrail(dtNorm) {
+  if (heartTrail.length === 0) {
+    if (!fxCleared) {
+      fxCtx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+      fxCleared = true;
+    }
+    return;
+  }
+  fxCleared = false;
+  fxCtx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+  const alphaDecay = Math.pow(0.94, dtNorm);
+  const sizeDecay  = Math.pow(0.975, dtNorm);
+
   for (let i = 0; i < heartTrail.length; i++) {
     const p = heartTrail[i];
-    p.x += p.vx;
-    p.y += p.vy;
-    p.alpha *= 0.94;
-    p.size *= 0.97;
+    p.x += p.vx * dtNorm;
+    p.y += p.vy * dtNorm;
+    p.alpha *= alphaDecay;
+    p.size  *= sizeDecay;
 
     if (p.alpha > 0.04) {
       fxCtx.save();
-      fxCtx.font = `${p.size}px serif`;
+      fxCtx.font = `${p.size.toFixed(1)}px serif`;
       fxCtx.globalAlpha = p.alpha;
       fxCtx.fillText(p.char, p.x, p.y);
       fxCtx.restore();
@@ -1120,18 +1338,50 @@ function renderHeartTrail() {
   heartTrail = heartTrail.filter(p => p.alpha > 0.04);
 }
 
-// MediaPipe Hand Detection
-function onHandResults(results) {
-  if (results.multiHandLandmarks && results.multiHandLandmarks.length > 0) {
-    const lm = results.multiHandLandmarks[0];
-    const indexTip = lm[8];
-    const indexMCP = lm[5];
-    const thumbTip = lm[4];
-    const middleTip = lm[12];
-    const middleMCP = lm[9];
-    const ringTip = lm[16];
-    const pinkyTip = lm[20];
+// ============================================================
+// SCALE-, ASPECT-, & ROTATION-INVARIANT MEDIAPIPE DETECTION
+// ============================================================
+let lastHandTs = 0;
 
+function lmDistEuclid(a, b, aspect) {
+  return Math.hypot((a.x - b.x) * aspect, a.y - b.y);
+}
+
+function isFingerExtended(wrist, mcp, pip, tip, aspect) {
+  const dTip = lmDistEuclid(wrist, tip, aspect);
+  const dPip = lmDistEuclid(wrist, pip, aspect);
+  const dMcp = lmDistEuclid(wrist, mcp, aspect);
+  return dTip > dPip * 1.15 && dPip > dMcp * 1.03;
+}
+
+function isFingerCurled(wrist, mcp, pip, tip, aspect) {
+  const dTip = lmDistEuclid(wrist, tip, aspect);
+  const dPip = lmDistEuclid(wrist, pip, aspect);
+  const dMcp = lmDistEuclid(wrist, mcp, aspect);
+  return dTip < dPip * 1.08 || dTip < dMcp * 1.15;
+}
+
+function onHandResults(results) {
+  const now   = performance.now();
+  const dtMs  = lastHandTs > 0 ? Math.min(250, now - lastHandTs) : 33;
+  const dtSec = Math.max(0.008, dtMs / 1000);
+  lastHandTs  = now;
+
+  if (Pointer.swipeCooldownMs > 0) Pointer.swipeCooldownMs = Math.max(0, Pointer.swipeCooldownMs - dtMs);
+  if (Pointer.fistCooldownMs  > 0) Pointer.fistCooldownMs  = Math.max(0, Pointer.fistCooldownMs  - dtMs);
+
+  if (results.multiHandLandmarks && results.multiHandLandmarks.length > 0) {
+    const lm       = results.multiHandLandmarks[0];
+    const wrist    = lm[0];
+    const mMCP     = lm[9];
+    const indexTip = lm[8];
+    const thumbTip = lm[4];
+
+    const vAspect = (videoEl.videoWidth && videoEl.videoHeight)
+      ? (videoEl.videoWidth / videoEl.videoHeight)
+      : (4 / 3);
+
+    // Mirrored screen pointer on index fingertip
     const rawX = (1.0 - indexTip.x) * window.innerWidth;
     const rawY = indexTip.y * window.innerHeight;
 
@@ -1139,202 +1389,386 @@ function onHandResults(results) {
     Pointer.source = 'hand';
     Pointer.targetScreenX = rawX;
     Pointer.targetScreenY = rawY;
+    dotTracking.classList.add('active');
     txtTracking.textContent = 'HAND DETECTED';
 
     addHeartParticle(rawX, rawY);
 
-    // Swipe
-    const centerX = 1.0 - middleMCP.x;
-    if (Pointer.lastX !== null) {
-      const dx = centerX - Pointer.lastX;
-      Pointer.swipeVelX = Pointer.swipeVelX * 0.5 + dx * 0.5;
-      if (Math.abs(Pointer.swipeVelX) > 0.026 && Pointer.swipeCooldown <= 0) {
+    // Palm reference scale for distance-invariant gestures
+    const palmScale = Math.max(0.04, lmDistEuclid(wrist, mMCP, vAspect));
+
+    // 1. Time-normalized horizontal swipe (using palm center)
+    const centerSX = 1.0 - (wrist.x + mMCP.x) * 0.5;
+    if (Pointer.lastSX !== null && dtMs < 220) {
+      const rawVX = (centerSX - Pointer.lastSX) / dtSec;
+      Pointer.swipeVelX = Pointer.swipeVelX * 0.45 + rawVX * 0.55;
+      if (Math.abs(Pointer.swipeVelX) > 0.90 && Pointer.swipeCooldownMs <= 0) {
         if (Pointer.swipeVelX > 0) setIndex(currentIndex + 1, 'SWIPE →');
         else setIndex(currentIndex - 1, '← SWIPE');
-        Pointer.swipeCooldown = 32;
+        Pointer.swipeCooldownMs = 620;
+      }
+    } else {
+      Pointer.swipeVelX = 0;
+    }
+    Pointer.lastSX = centerSX;
+
+    // 2. Rotation- & distance-invariant fist trigger
+    const fingers = [
+      [lm[5],  lm[6],  lm[8]],
+      [lm[9],  lm[10], lm[12]],
+      [lm[13], lm[14], lm[16]],
+      [lm[17], lm[18], lm[20]]
+    ];
+    let curledCount = 0;
+    for (let i = 0; i < fingers.length; i++) {
+      if (isFingerCurled(wrist, fingers[i][0], fingers[i][1], fingers[i][2], vAspect)) {
+        curledCount++;
       }
     }
-    Pointer.lastX = centerX;
-    if (Pointer.swipeCooldown > 0) Pointer.swipeCooldown--;
+    const thumbExtended = lmDistEuclid(thumbTip, lm[17], vAspect) > palmScale * 0.95;
+    const isFist = curledCount === 4 && !thumbExtended;
 
-    // Fist
-    const isFist = (indexTip.y > indexMCP.y && middleTip.y > middleMCP.y && ringTip.y > lm[13].y && pinkyTip.y > lm[17].y);
-    if (isFist && !Pointer.isFist && Pointer.fistCooldown <= 0) {
+    if (isFist && !Pointer.isFist && Pointer.fistCooldownMs <= 0) {
       setIndex(currentIndex + 1, 'FIST TRIGGER');
-      Pointer.fistCooldown = 40;
+      Pointer.fistCooldownMs = 700;
     }
     Pointer.isFist = isFist;
-    if (Pointer.fistCooldown > 0) Pointer.fistCooldown--;
 
-    // Pinch Zoom
-    const pinch = Math.hypot(thumbTip.x - indexTip.x, thumbTip.y - indexTip.y);
-    if (pinch < 0.075) targetCameraZ = Math.max(5.5, targetCameraZ - 0.2);
-    else if (pinch > 0.22) targetCameraZ = Math.min(getBaseCamZ() + 3.5, targetCameraZ + 0.12);
-
-  } else {
-    if (Pointer.source === 'hand') {
-      Pointer.active = false;
-      Pointer.source = 'none';
-      txtTracking.textContent = 'AWAITING HAND / TOUCH';
-      Pointer.lastX = null;
+    // 3. Scale-invariant relative pinch zoom
+    const pinchRatio = lmDistEuclid(thumbTip, indexTip, vAspect) / palmScale;
+    const maxCamZ = getBaseCamZ() + 4.0;
+    if (pinchRatio < 0.40) {
+      if (!Pointer.pinchActive) {
+        Pointer.pinchActive     = true;
+        Pointer.pinchStartRatio = pinchRatio;
+        Pointer.pinchStartCamZ  = targetCameraZ;
+      }
+      targetCameraZ = Math.max(5.0, Math.min(maxCamZ,
+        Pointer.pinchStartCamZ - (pinchRatio - Pointer.pinchStartRatio) * 14));
+    } else {
+      if (Pointer.pinchActive) Pointer.pinchStartCamZ = targetCameraZ;
+      Pointer.pinchActive = false;
     }
+
+    handPointer.classList.toggle('pinching', Pointer.pinchActive);
+    handPointer.classList.toggle('fist', isFist && !Pointer.pinchActive);
+
+  } else if (Pointer.source === 'hand') {
+    Pointer.active      = false;
+    Pointer.source      = 'none';
+    Pointer.lastSX      = null;
+    Pointer.swipeVelX   = 0;
+    Pointer.isFist      = false;
+    Pointer.pinchActive = false;
+    handPointer.classList.remove('pinching', 'fist');
+    txtTracking.textContent = camStreamActive ? 'AWAITING HAND / TOUCH' : 'TOUCH MODE';
   }
+}
+
+// ============================================================
+// SINGLE-STREAM MOBILE-COMPATIBLE MEDIAPIPE BOOT
+// ============================================================
+let mpInitialized = false;
+
+function enableTouchOnlyMode() {
+  camStreamActive = false;
+  camMinimized = true;
+  webcamWrap.classList.add('minimized');
+  txtTracking.textContent = 'TOUCH MODE';
 }
 
 function initMediaPipe() {
-  try {
-    const hands = new Hands({
-      locateFile: f => `https://cdn.jsdelivr.net/npm/@mediapipe/hands/${f}`
-    });
-    hands.setOptions({ maxNumHands: 1, modelComplexity: 1, minDetectionConfidence: 0.65, minTrackingConfidence: 0.55 });
-    hands.onResults(onHandResults);
-
-    const cam = new Camera(videoEl, {
-      onFrame: async () => { await hands.send({ image: videoEl }); },
-      width: 640, height: 480
-    });
-    cam.start().catch(() => { txtTracking.textContent = 'TOUCH MODE'; });
-  } catch(e) {
-    txtTracking.textContent = 'TOUCH MODE';
+  if (typeof Hands === 'undefined' || !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+    enableTouchOnlyMode();
+    return;
   }
+
+  navigator.mediaDevices.getUserMedia({
+    video: {
+      facingMode: 'user',
+      width:  { ideal: isMobileDevice ? 480 : 640 },
+      height: { ideal: isMobileDevice ? 360 : 480 }
+    },
+    audio: false
+  })
+    .then(async stream => {
+      camStreamActive = true;
+      camMinimized = false;
+      webcamWrap.classList.remove('minimized');
+      videoEl.srcObject = stream;
+      await videoEl.play();
+
+      if (mpInitialized) return;
+      mpInitialized = true;
+
+      const hands = new Hands({
+        locateFile: f => `https://cdn.jsdelivr.net/npm/@mediapipe/hands/${f}`
+      });
+      hands.setOptions({
+        maxNumHands:            1,
+        modelComplexity:        isMobileDevice ? 0 : 1,
+        minDetectionConfidence: 0.68,
+        minTrackingConfidence:  0.60
+      });
+      hands.onResults(onHandResults);
+
+      let lastVideoTime = -1;
+      let processing = false;
+
+      async function pumpFrame() {
+        if (
+          !document.hidden &&
+          !processing &&
+          videoEl.readyState >= 2 &&
+          videoEl.currentTime !== lastVideoTime
+        ) {
+          lastVideoTime = videoEl.currentTime;
+          processing = true;
+          try {
+            await hands.send({ image: videoEl });
+          } catch (e) {
+            // Ignore transient frame errors
+          } finally {
+            processing = false;
+          }
+        }
+        requestAnimationFrame(pumpFrame);
+      }
+      requestAnimationFrame(pumpFrame);
+    })
+    .catch(() => {
+      enableTouchOnlyMode();
+    });
 }
 
-// Touch & Pointer Fallback
-let touchStartX = 0;
+// ============================================================
+// MULTI-TOUCH & POINTER FALLBACK (1-FINGER SWIPE/REPEL + 2-FINGER PINCH ZOOM)
+// ============================================================
+const activeTouchPointers = new Map();
+let touchStartX   = 0;
+let touchStartMs  = 0;
+let pinchStartDist = 0;
+let pinchStartZ    = targetCameraZ;
+
+function getPinchDistance() {
+  const pts = Array.from(activeTouchPointers.values());
+  if (pts.length < 2) return 0;
+  return Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+}
+
 window.addEventListener('pointerdown', e => {
   if (e.target.closest('#nav-container') || e.target.closest('#webcam-wrap') || e.target.closest('#love-letter-modal')) return;
+  activeTouchPointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+
+  if (activeTouchPointers.size === 2) {
+    pinchStartDist = getPinchDistance();
+    pinchStartZ    = targetCameraZ;
+    Pointer.active = false;
+    return;
+  }
+
   Pointer.active = true;
   Pointer.source = 'touch';
   Pointer.targetScreenX = e.clientX;
   Pointer.targetScreenY = e.clientY;
-  touchStartX = e.clientX;
-  addHeartParticle(e.clientX, e.clientY);
+  touchStartX  = e.clientX;
+  touchStartMs = performance.now();
+  addHeartParticle(e.clientX, e.clientY, true);
   txtTracking.textContent = 'TOUCH ACTIVE';
 });
 
 window.addEventListener('pointermove', e => {
+  if (!activeTouchPointers.has(e.pointerId)) return;
+  activeTouchPointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+
+  if (activeTouchPointers.size === 2 && pinchStartDist > 10) {
+    const dist = getPinchDistance();
+    const scale = pinchStartDist / Math.max(10, dist);
+    targetCameraZ = Math.max(5.0, Math.min(getBaseCamZ() + 4.0, pinchStartZ * scale));
+    return;
+  }
+
   if (Pointer.active && Pointer.source === 'touch') {
     Pointer.targetScreenX = e.clientX;
     Pointer.targetScreenY = e.clientY;
     addHeartParticle(e.clientX, e.clientY);
 
     const dx = e.clientX - touchStartX;
-    if (Math.abs(dx) > 120 && Pointer.swipeCooldown <= 0) {
+    const swipeThresh = Math.min(85, window.innerWidth * 0.18);
+    if (Math.abs(dx) > swipeThresh && Pointer.swipeCooldownMs <= 0) {
       if (dx > 0) setIndex(currentIndex + 1, 'SWIPE →');
       else setIndex(currentIndex - 1, '← SWIPE');
-      Pointer.swipeCooldown = 30;
+      Pointer.swipeCooldownMs = 520;
       touchStartX = e.clientX;
     }
   }
 });
 
-window.addEventListener('pointerup', () => {
-  if (Pointer.source === 'touch') {
+function releaseTouchPointer(e) {
+  activeTouchPointers.delete(e.pointerId);
+  if (activeTouchPointers.size === 0 && Pointer.source === 'touch') {
     Pointer.active = false;
     Pointer.source = 'none';
-    txtTracking.textContent = 'AWAITING HAND / TOUCH';
+    txtTracking.textContent = camStreamActive ? 'AWAITING HAND / TOUCH' : 'TOUCH MODE';
   }
-});
+}
+window.addEventListener('pointerup', releaseTouchPointer);
+window.addEventListener('pointercancel', releaseTouchPointer);
 
-// Animation Loop
-let frame = 0;
+// Mouse wheel zoom for desktop
+window.addEventListener('wheel', e => {
+  targetCameraZ = Math.max(5.0, Math.min(getBaseCamZ() + 4.0, targetCameraZ + e.deltaY * 0.005));
+}, { passive: true });
+
+// ============================================================
+// FRAMERATE-INDEPENDENT ANIMATION LOOP
+// ============================================================
+let simTime     = 0;
+let lastFrameMs = performance.now();
 const LERP = 0.038, FRIC = 0.905, REPEL = 2.4;
+
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden) lastFrameMs = performance.now();
+});
 
 function animate() {
   requestAnimationFrame(animate);
-  frame++;
-  autoTimer++;
 
-  if (autoTimer > AUTO_MAX) {
+  const now    = performance.now();
+  const dtMs   = Math.min(42, Math.max(1, now - lastFrameMs));
+  lastFrameMs  = now;
+  const dtNorm = dtMs / 16.6667;
+
+  simTime += dtNorm;
+  autoElapsedMs += dtMs;
+
+  if (Pointer.swipeCooldownMs > 0 && Pointer.source !== 'hand') {
+    Pointer.swipeCooldownMs = Math.max(0, Pointer.swipeCooldownMs - dtMs);
+  }
+
+  if (autoElapsedMs > AUTO_INTERVAL_MS && !loveLetterModal.classList.contains('open')) {
     setIndex(currentIndex + 1, 'AUTO');
   }
 
-  camera.position.z += (targetCameraZ - camera.position.z) * 0.06;
-  const ang = frame * 0.00045;
+  camera.position.z += (targetCameraZ - camera.position.z) * (1 - Math.pow(0.94, dtNorm));
+  const ang = simTime * 0.00045;
   camera.position.x = Math.sin(ang) * 0.7;
   camera.position.y = Math.cos(ang * 0.7) * 0.3;
   camera.lookAt(0, 0, 0);
 
   if (Pointer.active) {
-    Pointer.screenX += (Pointer.targetScreenX - Pointer.screenX) * 0.35;
-    Pointer.screenY += (Pointer.targetScreenY - Pointer.screenY) * 0.35;
+    const ptrSmooth = 1 - Math.pow(0.65, dtNorm);
+    Pointer.screenX += (Pointer.targetScreenX - Pointer.screenX) * ptrSmooth;
+    Pointer.screenY += (Pointer.targetScreenY - Pointer.screenY) * ptrSmooth;
     updateExactRaycast(Pointer.screenX, Pointer.screenY);
 
     handPointer.style.display = 'block';
-    handPointer.style.left = `${Pointer.screenX}px`;
-    handPointer.style.top = `${Pointer.screenY}px`;
+    handPointer.style.left    = `${Pointer.screenX}px`;
+    handPointer.style.top     = `${Pointer.screenY}px`;
   } else {
     handPointer.style.display = 'none';
   }
 
-  renderHeartTrail();
+  renderHeartTrail(dtNorm);
 
-  // Heartbeat pulse calculation when displaying ❤️
+  // Heartbeat pulse when displaying ❤️
   let heartScale = 1.0;
   if (ITEMS[currentIndex] === '❤️') {
-    const beat = Math.sin(frame * 0.09) * Math.sin(frame * 0.045);
+    const beat = Math.sin(simTime * 0.09) * Math.sin(simTime * 0.045);
     heartScale = 1.0 + Math.max(0, beat) * 0.09;
   }
 
   const pos = geometry.attributes.position.array;
   const col = geometry.attributes.color.array;
+  const sz  = geometry.attributes.aSize.array;
+
+  const springK = LERP * dtNorm;
+  const dampK   = Math.pow(FRIC, dtNorm);
+  const repelK  = 0.35 * dtNorm;
 
   for (let i = 0; i < TOTAL_PARTICLES; i++) {
     const i3 = i * 3;
-    const tx = currentTargets[i3] * heartScale;
+    const tx = currentTargets[i3]     * heartScale;
     const ty = currentTargets[i3 + 1] * heartScale;
     const tz = currentTargets[i3 + 2] * heartScale;
 
-    velocities[i3]     += (tx - pos[i3])     * LERP;
-    velocities[i3 + 1] += (ty - pos[i3 + 1]) * LERP;
-    velocities[i3 + 2] += (tz - pos[i3 + 2]) * LERP;
+    velocities[i3]     += (tx - pos[i3])     * springK;
+    velocities[i3 + 1] += (ty - pos[i3 + 1]) * springK;
+    velocities[i3 + 2] += (tz - pos[i3 + 2]) * springK;
 
     if (Pointer.active) {
       const dx = pos[i3]     - Pointer.pos3D.x;
       const dy = pos[i3 + 1] - Pointer.pos3D.y;
       const dz = pos[i3 + 2] - Pointer.pos3D.z;
-      const d2 = dx*dx + dy*dy + dz*dz;
+      const d2 = dx * dx + dy * dy + dz * dz;
       if (d2 < REPEL * REPEL) {
-        const d = Math.sqrt(d2) + 0.001;
-        const push = ((REPEL - d) / REPEL) * 0.35;
+        const d    = Math.sqrt(d2) + 0.001;
+        const push = ((REPEL - d) / REPEL) * repelK;
         velocities[i3]     += (dx / d) * push;
         velocities[i3 + 1] += (dy / d) * push;
         velocities[i3 + 2] += (dz / d) * push;
       }
     }
 
-    velocities[i3]     *= FRIC;
-    velocities[i3 + 1] *= FRIC;
-    velocities[i3 + 2] *= FRIC;
+    velocities[i3]     *= dampK;
+    velocities[i3 + 1] *= dampK;
+    velocities[i3 + 2] *= dampK;
 
-    pos[i3]     += velocities[i3];
-    pos[i3 + 1] += velocities[i3 + 1];
-    pos[i3 + 2] += velocities[i3 + 2];
+    pos[i3]     += velocities[i3]     * dtNorm;
+    pos[i3 + 1] += velocities[i3 + 1] * dtNorm;
+    pos[i3 + 2] += velocities[i3 + 2] * dtNorm;
+
+    // Velocity-based glow & size sparkle
+    const spd2 = velocities[i3] * velocities[i3] + velocities[i3 + 1] * velocities[i3 + 1] + velocities[i3 + 2] * velocities[i3 + 2];
+    if (spd2 > 0.0016) {
+      const boost = Math.min(Math.sqrt(spd2) * 3.5, 1.0);
+      col[i3]     = Math.min(1, baseColors[i3]     + boost * 0.55);
+      col[i3 + 1] = Math.min(1, baseColors[i3 + 1] + boost * 0.55);
+      col[i3 + 2] = Math.min(1, baseColors[i3 + 2] + boost * 0.55);
+      sz[i]       = baseSizes[i] * (1.0 + boost * 1.4);
+    } else {
+      col[i3]     = baseColors[i3];
+      col[i3 + 1] = baseColors[i3 + 1];
+      col[i3 + 2] = baseColors[i3 + 2];
+      sz[i]       = baseSizes[i];
+    }
   }
 
   geometry.attributes.position.needsUpdate = true;
-  geometry.attributes.color.needsUpdate = true;
+  geometry.attributes.color.needsUpdate    = true;
+  geometry.attributes.aSize.needsUpdate    = true;
 
   renderer.render(scene, camera);
 }
 
-// Bootstrap
+// ============================================================
+// BOOTSTRAP
+// ============================================================
 setIndex(0, null);
 animate();
 
 let pct = 0;
+const bootSteps = [
+  [25, 'GATHERING STARDUST...'],
+  [50, 'SHAPING S · O · N · A · M...'],
+  [75, 'TUNING HEARTBEAT...'],
+  [100,'READY FOR SONAM ❤️']
+];
+let bootIdx = 0;
 const bootTimer = setInterval(() => {
-  pct += 25;
+  const [p, msg] = bootSteps[bootIdx++];
+  pct = p;
   loaderBar.style.width = `${pct}%`;
-  if (pct >= 100) {
+  loaderStatus.textContent = msg;
+  if (bootIdx >= bootSteps.length) {
     clearInterval(bootTimer);
     setTimeout(() => {
       loadingScreen.classList.add('fade-out');
-      setTimeout(() => loadingScreen.style.display = 'none', 800);
+      setTimeout(() => { loadingScreen.style.display = 'none'; }, 800);
       initMediaPipe();
-    }, 400);
+    }, 380);
   }
-}, 250);
+}, 240);
 </script>
 </body>
 </html>
